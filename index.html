@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAJI SALMAN MEMON | Stock Market Insights</title>
+  <meta name="description" content="Join HAJI SALMAN MEMON's Free Telegram Channel for daily stock market insights, price action analysis, and disciplined risk management." />
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1680649136889907');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1680649136889907&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-secondary: #0f172a;
+      --card-bg: rgba(15, 23, 42, 0.78);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-glow: rgba(16, 185, 129, 0.38);
+      --gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, transparent 52%),
+        radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+    }
+
+    /* Top Live Ticker Pill */
+    .top-badge-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 32px 22px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--emerald), transparent);
+    }
+
+    /* Profile Image */
+    .avatar-wrapper {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold), var(--emerald));
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background-color: #1e293b;
+      border: 3px solid var(--bg-primary);
+    }
+
+    .verified-tick {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 28px;
+      height: 28px;
+      background: #0ea5e9;
+      border: 3px solid var(--bg-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 22px;
+    }
+
+    .subtitle strong {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* Primary CTA Button */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px var(--emerald-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: btnGlow 2.4s infinite;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(16, 185, 129, 0.52);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes btnGlow {
+      0%, 100% { box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 12px 34px rgba(16, 185, 129, 0.6); }
+    }
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .trust-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .check-icon {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Decorative Mini Candlestick Strip */
+    .chart-strip {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      margin-top: 22px;
+      opacity: 0.55;
+    }
+
+    .candle {
+      width: 6px;
+      border-radius: 3px;
+      position: relative;
+    }
+
+    .candle.green { background: var(--emerald); }
+    .candle.red { background: #ef4444; }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin: 28px 0 14px;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    /* Feature Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.15rem;
+    }
+
+    .feature-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Steps Card */
+    .steps-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-top: 22px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-item:first-child {
+      padding-top: 0;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    /* Bottom CTA Box */
+    .bottom-cta-box {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    /* Footer Disclaimer */
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.75rem;
+      color: #64748b;
+      line-height: 1.55;
+    }
+
+    footer strong {
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- Top Live Status -->
+    <div class="top-badge-wrap">
+      <div class="top-badge">
+        <span class="pulse-dot"></span>
+        Official Market Community
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-card">
+      <div class="avatar-wrapper">
+        <!-- NOTE: Apni photo ko 'profile.jpg' naam se same folder mein save karein -->
+        <img
+          src="profile.jpg"
+          alt="HAJI SALMAN MEMON"
+          class="avatar-img"
+          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 fill=%22%231e293b%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2236%22 font-weight=%22bold%22 fill=%22%2310b981%22>HSM</text></svg>';"
+        />
+        <span class="verified-tick" title="Verified Channel">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
+      </div>
+
+      <h1>HAJI SALMAN MEMON</h1>
+      <p class="subtitle">
+        Daily <strong>Stock Market Insights</strong>, Price Action Levels &amp; Disciplined Risk Management — Straight to Your Telegram.
+      </p>
+
+      <a
+        href="https://t.me/+yrJORC41k7JhNThl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-btn"
+        onclick="trackTelegramLead()"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        JOIN FREE TELEGRAM
+      </a>
+
+      <div class="trust-row">
+        <span><b class="check-icon">✓</b> 100% Free Access</span>
+        <span><b class="check-icon">✓</b> Daily Market Updates</span>
+        <span><b class="check-icon">✓</b> Educational Setups</span>
+      </div>
+
+      <!-- Subtle Candlestick Visual -->
+      <div class="chart-strip" aria-hidden="true">
+        <span class="candle green" style="height: 16px;"></span>
+        <span class="candle red" style="height: 12px;"></span>
+        <span class="candle green" style="height: 22px;"></span>
+        <span class="candle green" style="height: 28px;"></span>
+        <span class="candle red" style="height: 18px;"></span>
+        <span class="candle green" style="height: 26px;"></span>
+        <span class="candle green" style="height: 34px;"></span>
+        <span class="candle red" style="height: 20px;"></span>
+        <span class="candle green" style="height: 30px;"></span>
+        <span class="candle green" style="height: 36px;"></span>
+      </div>
+    </section>
+
+    <!-- What You Get -->
+    <h2 class="section-title">What You Will Learn Inside</h2>
+    <section class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <div>
+          <h3>Market Structure &amp; Price Action</h3>
+          <p>Clean support, resistance, and trend breakdowns before and during market hours.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div>
+          <h3>Risk &amp; Capital Discipline</h3>
+          <p>Proper stop-loss placement and position sizing habits to protect trading capital.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div>
+          <h3>Daily Market Observations</h3>
+          <p>Timely educational chart notes and index/stock watchlist updates on Telegram.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Join -->
+    <h2 class="section-title">How to Join in 30 Seconds</h2>
+    <section class="steps-card">
+      <div class="step-item">
+        <span class="step-num">1</span>
+        <span class="step-text">Tap the <strong>"JOIN FREE TELEGRAM"</strong> button</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">2</span>
+        <span class="step-text">Open the link in your Telegram app</span>
+      </div>
+      <div class="step-item">
+        <span class="step-num">3</span>
+        <span class="step-text">Tap <strong>"Join Channel"</strong> to get daily updates</span>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <div class="bottom-cta-box">
+      <a
+        href="https://t.me/+yrJORC41k7JhNThl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-btn"
+        onclick="trackTelegramLead()"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        JOIN FREE TELEGRAM
+      </a>
+    </div>
+
+    <!-- Disclaimer Footer -->
+    <footer>
+      <p>
+        <strong>Disclaimer:</strong> All content shared by <strong>HAJI SALMAN MEMON</strong> is strictly for educational and informational purposes only. Stock market trading and investments involve market risks. We do not guarantee profits. Please consult a SEBI-registered financial advisor before making any investment decisions.
+      </p>
+      <p style="margin-top: 8px;">&copy; 2026 HAJI SALMAN MEMON. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    function trackTelegramLead() {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_name: 'HAJI SALMAN MEMON Telegram',
+          content_category: 'Stock Market'
+        });
+      }
+    }
+  </script>
+</body>
+</html>
